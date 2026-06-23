@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YAKUZAXSILENCE · Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ===== RESET & GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0514;
+            font-family: 'Orbitron', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* Background gradasi biru-ungu */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, #1a0a3e, #0b0514 80%);
+            z-index: -2;
+        }
+
+        /* Efek bintang */
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #7b9eff, transparent),
+                radial-gradient(2px 2px at 40px 70px, #a55cff, transparent),
+                radial-gradient(2px 2px at 50px 160px, #5b8cff, transparent),
+                radial-gradient(2px 2px at 90px 40px, #7b9eff, transparent),
+                radial-gradient(2px 2px at 130px 80px, #a855f7, transparent);
+            background-size: 200px 200px;
+            opacity: 0.5;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0.8;
+            }
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(10, 4, 30, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid #4c3b8c;
+            border-radius: 48px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 100px #2d1a6b;
+            text-align: center;
+            transition: 0.4s;
+        }
+        .container:hover {
+            border-color: #7b5cf6;
+            box-shadow: 0 20px 80px #2d1a6b, 0 0 150px #4c2d8c;
+        }
+
+        /* ===== LOGO ===== */
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #7b9eff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            margin-bottom: 0.3rem;
+        }
+        .logo i {
+            -webkit-text-fill-color: initial;
+            color: #7b9eff;
+            margin-right: 8px;
+        }
+        .sub-logo {
+            font-size: 0.6rem;
+            letter-spacing: 5px;
+            color: #7b6b9e;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #2d1a4a;
+            padding-bottom: 1rem;
+        }
+        .sub-logo i {
+            color: #5b4c8c;
+            margin: 0 6px;
+        }
+
+        /* ===== FORM ===== */
+        .form-group {
+            text-align: left;
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: #a89ac9;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .form-group label i {
+            margin-right: 8px;
+            color: #7b5cf6;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #3d2a6a;
+            border-radius: 30px;
+            color: #e0d6ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #7b5cf6;
+            box-shadow: 0 0 30px #3d2a8c;
+        }
+        .form-group input::placeholder {
+            color: #5a4a7a;
+            font-size: 0.65rem;
+        }
+
+        /* ===== CHECKBOX ===== */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0.8rem 0 1.5rem;
+            font-size: 0.6rem;
+            color: #8a7aaa;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #7b5cf6;
+            cursor: pointer;
+        }
+
+        /* ===== BUTTON ===== */
+        .btn-primary {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #5b4cff, #7c3aed);
+            border: none;
+            border-radius: 40px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 40px #4c2d8c;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 80px #5b4cff;
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 1.2rem 0;
+            color: #5a4a7a;
+            font-size: 0.6rem;
+        }
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #2d1a4a;
+        }
+
+        /* ===== GOOGLE BUTTON ===== */
+        .btn-google {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #4c3b8c;
+            border-radius: 40px;
+            color: #e0d6ff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-google:hover {
+            background: rgba(123, 92, 246, 0.15);
+            border-color: #7b5cf6;
+            box-shadow: 0 0 40px #3d2a8c;
+        }
+        .btn-google i {
+            font-size: 1.2rem;
+            color: #7b9eff;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 4, 30, 0.95);
+            backdrop-filter: blur(12px);
+            color: #d4c4ff;
+            padding: 12px 32px;
+            border-radius: 40px;
+            border: 1px solid #7b5cf6;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            box-shadow: 0 0 50px #2d1a6b;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #7b9eff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-right: 10px;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.8rem 1.2rem;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .form-group input {
+                font-size: 0.65rem;
+                padding: 0.7rem 1rem;
+            }
+            .btn-primary {
+                font-size: 0.7rem;
+                padding: 0.8rem;
+            }
+            .btn-google {
+                font-size: 0.6rem;
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== STARS ===== -->
+    <div class="stars"></div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== CONTAINER ===== -->
+    <div class="container">
+
+        <!-- LOGO -->
+        <div class="logo"><i class="fas fa-shield-halved"></i> YAKUZAXSILENCE</div>
+        <div class="sub-logo"><i class="fas fa-circle"></i> Premium Security <i class="fas fa-circle"></i></div>
+
+        <!-- FORM LOGIN -->
+        <form id="loginForm" onsubmit="return false;">
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="emailInput" placeholder="Masukkan email" required />
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="passwordInput" placeholder="Masukkan password" required />
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="rememberMe" />
+                <label for="rememberMe">Ingat saya (30 hari)</label>
+            </div>
+
+            <button class="btn-primary" id="btnLogin">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </form>
+
+        <!-- DIVIDER -->
+        <div class="divider">ATAU</div>
+
+        <!-- GOOGLE LOGIN -->
+        <button class="btn-google" id="btnGoogle">
+            <i class="fab fa-google"></i> Login dengan Google
+        </button>
+
+        <!-- REGISTER LINK -->
+        <div style="margin-top: 1.5rem; font-size: 0.6rem; color: #6a5a8a;">
+            Belum punya akun? <a href="#" id="registerLink" style="color: #7b9eff; text-decoration: none; font-weight: 600;">Daftar di sini</a>
+        </div>
+
+        <div style="margin-top: 0.8rem; font-size: 0.5rem; color: #4a3a6a;">
+            <i class="fas fa-crown" style="color: #7b5cf6;"></i> Developer: OmhcSilence
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  SISTEM LOGIN + GOOGLE AUTH + REDIRECT KE DASHBOARD
+        // ============================================================
+
+        // ===== ELEMEN =====
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const btnLogin = document.getElementById('btnLogin');
+        const btnGoogle = document.getElementById('btnGoogle');
+        const rememberMe = document.getElementById('rememberMe');
+        const toast = document.getElementById('toast');
+
+        // ===== TOAST =====
+        function showToast(msg, isError = false) {
+            toast.textContent = msg;
+            toast.style.borderColor = isError ? '#dc2626' : '#7b5cf6';
+            toast.style.color = isError ? '#fca5a5' : '#d4c4ff';
+            toast.classList.add('show');
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // ===== CEK SESSION =====
+        function checkSession() {
+            const session = localStorage.getItem('yakuza_session');
+            if (session) {
+                try {
+                    const data = JSON.parse(session);
+                    if (data.expiry > Date.now()) {
+                        // Auto login -> redirect ke dashboard
+                        window.location.href = '/dashboard';
+                        return true;
+                    } else {
+                        localStorage.removeItem('yakuza_session');
+                    }
+                } catch (e) {}
+            }
+            return false;
+        }
+
+        // ===== LOGIN HANDLER =====
+        function handleLogin(email, password) {
+            // Simulasi validasi (nanti bisa diganti dengan API call)
+            if (!email || !password) {
+                showToast('⚠️ Email dan password wajib diisi!', true);
+                return;
+            }
+
+            if (!email.includes('@') || !email.includes('.')) {
+                showToast('⚠️ Format email tidak valid!', true);
+                return;
+            }
+
+            if (password.length < 4) {
+                showToast('⚠️ Password minimal 4 karakter!', true);
+                return;
+            }
+
+            // Simpan session
+            const userData = {
+                email: email,
+                loginAt: Date.now(),
+                method: 'email'
+            };
+
+            if (rememberMe.checked) {
+                localStorage.setItem('yakuza_session', JSON.stringify({
+                    user: userData,
+                    expiry: Date.now() + 30 * 24 * 60 * 60 * 1000 // 30 hari
+                }));
+            } else {
+                localStorage.setItem('yakuza_session', JSON.stringify({
+                    user: userData,
+                    expiry: Date.now() + 24 * 60 * 60 * 1000 // 1 hari
+                }));
+            }
+
+            // Simpan user aktif
+            localStorage.setItem('yakuza_user', JSON.stringify(userData));
+
+            showToast('✅ Login berhasil! Redirect ke dashboard...');
+
+            // Redirect ke dashboard setelah 1 detik
+            setTimeout(() => {
+                window.location.href = '/dashboard';
+            }, 1200);
+        }
+
+        // ===== EVENT LOGIN =====
+        btnLogin.addEventListener('click', function() {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            handleLogin(email, password);
+        });
+
+        // ===== ENTER KEY =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                const email = emailInput.value.trim();
+                const password = passwordInput.value.trim();
+                handleLogin(email, password);
+            }
+        });
+
+        // ===== GOOGLE LOGIN =====
+        btnGoogle.addEventListener('click', function() {
+            // Simulasi login dengan Google (bisa diganti dengan OAuth asli)
+            showToast('🔐 Mengarahkan ke Google...');
+
+            // Simulasi dapat data dari Google
+            const fakeGoogleUser = {
+                email: 'user.google.' + Date.now() + '@gmail.com',
+                name: 'Google User',
+                method: 'google'
+            };
+
+            // Simpan session
+            localStorage.setItem('yakuza_session', JSON.stringify({
+                user: fakeGoogleUser,
+                expiry: Date.now() + 30 * 24 * 60 * 60 * 1000
+            }));
+            localStorage.setItem('yakuza_user', JSON.stringify(fakeGoogleUser));
+
+            setTimeout(() => {
+                showToast('✅ Login Google berhasil!');
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 1000);
+            }, 1500);
+        });
+
+        // ===== REGISTER LINK =====
+        document.getElementById('registerLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showToast('📝 Fitur register akan segera hadir!');
+        });
+
+        // ===== AUTO SESSION CHECK =====
+        if (!checkSession()) {
+            console.log('🔐 Silakan login untuk mengakses dashboard.');
+        }
+
+        console.log('🔥 YAKUZAXSILENCE · Login System');
+        console.log('🔹 UI: Biru-Ungu Premium');
+        console.log('🔹 Google Auth: Siap pakai (simulasi)');
+    </script>
+
+</body>
+</html>
